@@ -1,9 +1,11 @@
 :root{
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-weight: 500;
-
+    box-sizing: border-box;
 }
-/*elementos de estrututra*/
+*, *::before, *::after{
+    box-sizing: inherit;
+}
 body{
     margin: 0;
 }
@@ -11,52 +13,80 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding:3.3cm;
+    padding: clamp(2.5rem, 8vw, 5rem) clamp(1.25rem, 6vw, 4rem);
     transition: background-color 350ms ease, text-shadow 350ms ease;
-}
-.container:hover{
-    text-shadow: 0px 0px 20px #FEFEFE;
-    background-color: #0084bd;
 }
 .grid{
     display: flex;
-    flex-direction: row;
     align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    width: min(100%, 70rem);
 }
 .salada{
-    padding: 40px;
+    flex: 1 1 22rem;
+    padding: 1rem;
     text-align: center;
     opacity: 0.9;
     transition: opacity 350ms ease, transform 350ms ease;
-}
-.salada:hover{
-    opacity: 1;
-    transform: translateY(-3px);
 }
 .container{
     background-color: #0095D5;
     color:#FEFEFE;
 }
 .logo{
-    width: 5cm;
+    flex: 0 1 12rem;
+    width: clamp(7rem, 15vw, 12rem);
     height: auto;
     opacity: 0.9;
     transition: opacity 350ms ease, transform 350ms ease, filter 350ms ease;
 }
-.logo:hover{
-    opacity: 1;
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 12px rgb(255 255 255 / 65%));
-}
 /*elementos de texto*/
 .title, .subtitle{
-    margin: 20px;
-    font-size: 300%;
+    max-width: 60rem;
+    margin: 1rem auto;
+    font-size: clamp(1.5rem, 4vw, 3rem);
     text-align: center;
     text-transform: uppercase;
 }
 .subtitle{
-    font-size: 180%;
+    font-size: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+@media (hover: hover){
+    .container:hover{
+        text-shadow: 0 0 20px #FEFEFE;
+        background-color: #0084bd;
+    }
+    .salada:hover{
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+    .logo:hover{
+        opacity: 1;
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 12px rgb(255 255 255 / 65%));
+    }
+}
+
+@media (max-width: 600px){
+    .container{
+        padding: 2.75rem 1.25rem;
+    }
+    .grid{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+    .salada{
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding: 0.5rem 0;
+    }
+    .logo{
+        justify-self: center;
+        width: min(100%, 9rem);
+    }
 }
 
 @media (prefers-reduced-motion: reduce){
